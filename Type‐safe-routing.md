@@ -74,3 +74,88 @@ val router = routing {
 
 The same as oficial docs [Build links from resources﻿](https://ktor.io/docs/server-resources.html#resource_links)
 
+## Calling resources
+
+### Calling by resource
+
+```Kotlin
+router.call(Articles())
+```
+
+### Calling by resource with body
+
+```Kotlin
+router.callWithBody(Articles(), bodyTypeInstance)
+```
+
+## Checking resource is available
+
+```Kotlin
+val router = routing { }
+
+router.canHandleByResource<Articles.Id.Edit>()
+// or
+router.canHandleByResource<Articles.Id.Edit>(method = ...)
+```
+
+## Redirects
+
+```Kotlin
+val router = routing {
+    handle("/hello") {
+        call.redirectTo(resource = Articles.Id(id = 456))
+        // or
+        call.redirectTo(resource = Articles.Id(id = 456), method = ...)
+    }
+}
+```
+
+## On Demand resources
+
+Routes can be registered on demand avoiding have to declare all of them on Routing instantiation:
+
+```Kotlin
+val router = routing { }
+
+// on demand
+router.handle<Articles.Id.Edit>(...) {
+    // ...
+}
+```
+
+## Unregister resources
+
+```Kotlin
+val router = routing { }
+
+router.unregisterResource<Articles>()
+```
+
+## Limitations
+
+- Any type-safe behavior combined with Nested routing does not support navigation from parent to child using the Type. You have to use path routing.
+```kotlin
+@Resource("/endpoint")
+class Endpoint
+
+val parent = routing { }
+
+val router = routing(
+    rootPath = "/child",
+    parent = parent,
+) {
+    handle<Endpoint> {
+        // ...
+    }
+}
+
+// IT WORKS
+router.call(Endpoint())
+
+// IT DOES NOT WORK
+parent.call(Endpoint())
+
+// IT WORKS
+parent.call(uri = "/child/endpoint")
+```
+
