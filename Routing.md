@@ -23,7 +23,7 @@ val router = routing {
 It's also possible to define a name to navigate instead of using the path value.
 
 ```Kotlin
-route(path = "/hello", name = "hello") {
+handle(path = "/hello", name = "hello") {
     // ...
 }
 ```
@@ -291,7 +291,7 @@ val router = routing {
 
 ## On Demand route
 
-Routes can be registered on demand avoiding have to declare all of them on Routing instantiation:
+Routes can be registered on demand avoiding have to declare all of them on Routing block:
 
 ```Kotlin
 val router = routing { }
