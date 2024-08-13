@@ -1,7 +1,11 @@
 Kotlin Routing provides the [Resources Plugin](https://github.com/programadorthi/kotlin-routing/tree/main/resources) that allows you to implement type-safe [routing](https://github.com/programadorthi/kotlin-routing/wiki/Routing). To accomplish this, you need to create a class that should act as a typed route and then annotate this class using the `@Resource` keyword. Note that the `@Resource` annotation has `@Serializable` behavior provided by the `kotlinx.serialization` library.
 
 ```kotlin
-implementation("dev.programadorthi.routing:resources:$version")
+sourceSets {
+    commonMain.dependencies {
+        implementation("dev.programadorthi.routing:resources:$version")
+    }
+}
 ```
 
 ## Install Resources﻿
