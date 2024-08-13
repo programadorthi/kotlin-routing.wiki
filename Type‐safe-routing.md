@@ -88,7 +88,7 @@ router.call(Articles())
 router.callWithBody(Articles(), bodyTypeInstance)
 ```
 
-## Checking resource is available
+## Checking handle by resource
 
 ```Kotlin
 val router = routing { }
@@ -131,31 +131,37 @@ val router = routing { }
 router.unregisterResource<Articles>()
 ```
 
-## Limitations
+## Nested Routing
 
-- Any type-safe behavior combined with Nested routing does not support navigation from parent to child using the Type. You have to use path routing.
-```kotlin
-@Resource("/endpoint")
-class Endpoint
+Maybe you have distinct features that have it own lifecycle and know the parent Routing only. This create a hierarchy like a B-Tree that root and leaf knows each other but siblings don't.
 
-val parent = routing { }
+### Connecting parent and child
 
-val router = routing(
-    rootPath = "/child",
-    parent = parent,
-) {
-    handle<Endpoint> {
+```Kotlin
+@Resource("/parent")
+class ParentRouting {
+
+    @Resource("/child")
+    class ChildRouting(val parent: ParentRouting = ParentRouting()) {
+
+        @Resource("/destination")
+        class Destination(val parent: ChildRouting = ChildRouting())
+    }
+}
+
+val applicationRouter = routing(rootPath = "/parent") { }
+
+val featureRouter = routing(rootPath = "/child", parent = applicationRouter) {
+    handle<ParentRouting.ChildRouting.Destination> {
         // ...
     }
 }
 
-// IT WORKS
-router.call(Endpoint())
+// routing inside feature
+featureRouter.call(resource = ParentRouting.ChildRouting.Destination())
 
-// IT DOES NOT WORK
-parent.call(Endpoint())
-
-// IT WORKS
-parent.call(uri = "/child/endpoint")
+// routing from application to feature
+applicationRouter.call(resource = ParentRouting.ChildRouting.Destination())
 ```
+
 
