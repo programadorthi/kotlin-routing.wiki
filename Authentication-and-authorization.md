@@ -234,6 +234,10 @@ The `session` authentication provider exposes its settings via the `SessionAuthe
 
 ```kotlin
 val router = routing {
+    install(Sessions) {
+        session<UserSession>()
+    }
+
     install(Authentication) {
         session<UserSession>("user-session") {
             validate { credentials ->
@@ -262,6 +266,10 @@ To save information about a logged-in user to a session, use the `call.sessions.
 
 ```kotlin
 val router = routing {
+    install(Sessions) {
+        session<UserSession>()
+    }
+
     install(Authentication) {
         // ...
     }
