@@ -21,3 +21,10 @@ router.call(uri = "/hello")
 ```
 
 This basic sample is not enough to show the power of Kotlin Routing.
+
+So, I recommend you follow the sequence:
+
+1. [Routing](https://github.com/programadorthi/kotlin-routing/wiki/Routing)
+2. [Type-safe routing](https://github.com/programadorthi/kotlin-routing/wiki/Type%E2%80%90safe-routing)
+3. [Status pages](https://github.com/programadorthi/kotlin-routing/wiki/Status-pages)
+4. Any other.
