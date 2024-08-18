@@ -5,7 +5,7 @@
 
 ```kotlin
 sourceSets {
-    androidMain.dependencies {
+    commonMain.dependencies {
         implementation("dev.programadorthi.routing:koin:$version")
     }
 }
