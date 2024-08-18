@@ -5,7 +5,7 @@ Maybe you need a routing system to provide HTML DOM elements in a WEB applicatio
 
 ```kotlin
 sourceSets {
-    androidMain.dependencies {
+    jsMain.dependencies {
         implementation("dev.programadorthi.routing:javascript:$version")
     }
 }
