@@ -10,7 +10,7 @@ So this module extend route handle to return a composable instead of just handle
 
 ```kotlin
 sourceSets {
-    androidMain.dependencies {
+    commonMain.dependencies {
         implementation("dev.programadorthi.routing:compose:$version")
     }
 }
