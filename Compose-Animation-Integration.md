@@ -5,7 +5,7 @@ This module add support to animate between composable routes. The animation conc
 
 ```kotlin
 sourceSets {
-    androidMain.dependencies {
+    commonMain.dependencies {
         implementation("dev.programadorthi.routing:compose-animation:$version")
     }
 }
