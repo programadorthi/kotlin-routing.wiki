@@ -21,6 +21,9 @@ sourceSets {
 By the way that Compose works you need to use the Routing composable:
 
 ```kotlin
+import dev.programadorthi.routing.compose.Routing
+// ...
+
 val router = routing {
     // ...
 }
@@ -37,6 +40,9 @@ fun App() {
 ## Define composable handlers
 
 ```kotlin
+import dev.programadorthi.routing.compose.composable
+// ...
+
 val router = routing {
     composable(path = "/start") {
         YourComposable()
@@ -45,7 +51,6 @@ val router = routing {
 ```
 
 `composable` is a route handler on the hood and you can name it, change the route method, get call infos, and other behaviors as any route handler have.
-
 
 Checkout [Routing](https://github.com/programadorthi/kotlin-routing/wiki/Routing) for more information.
 
@@ -66,13 +71,14 @@ router.pop()
 ### Pop with result
 
 ```kotlin
+import dev.programadorthi.routing.compose.composable
 import dev.programadorthi.routing.compose.pop
+import dev.programadorthi.routing.compose.popResult
 // ...
 
 val router = routing {
     composable(path = "/previous-route") {
-        val poppedCall = LocalRouting.current.poppedCall
-        val value = poppedCall?.popResult<AnyValueInstance>()
+        val value = LocalRouting.current.popResult<AnyValueInstance>()
         YouComposable(poppedValue = value)
     }
 }
@@ -117,10 +123,3 @@ router.call(resource = Articles())
 ```
 
 Checkout [Type-safe Routing](https://github.com/programadorthi/kotlin-routing/wiki/Type%E2%80%90safe-routing) for more information.
-
-
-
-
-
-
-
