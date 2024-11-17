@@ -2,6 +2,7 @@
 * [Routing](https://github.com/programadorthi/kotlin-routing/wiki/Routing)
 * [Type-safe routing](https://github.com/programadorthi/kotlin-routing/wiki/Type%E2%80%90safe-routing)
 * [Status pages](https://github.com/programadorthi/kotlin-routing/wiki/Status-pages)
+* [Routing by Annotations](https://github.com/programadorthi/kotlin-routing/wiki/Routing-by-Annotations)
 
 ## More Plugins
 * [Sessions](https://github.com/programadorthi/kotlin-routing/wiki/Sessions)
