@@ -123,7 +123,7 @@ fun something(@Body user: User?) {
 }
 ```
 
-More ways to use `@Route` annotation checkout the Routes sample.
+More ways to use `@Route` annotation checkout the [Routes sample](https://github.com/programadorthi/kotlin-routing/blob/main/samples/ksp-sample/src/commonMain/kotlin/dev/programadorthi/routing/sample/Routes.kt).
 
 ## Compose Integration
 
@@ -155,7 +155,7 @@ fun something() {
 }
 ```
 
-More ways to use `@Route` annotation with `@Composable` functions checkout the Composables sample.
+More ways to use `@Route` annotation with `@Composable` functions checkout the [Composables sample](https://github.com/programadorthi/kotlin-routing/blob/main/samples/ksp-sample/src/commonMain/kotlin/dev/programadorthi/routing/sample/Composables.kt).
 
 ## Voyager Integration
 
@@ -207,4 +207,4 @@ class MyScreen : Screen {
 }
 ```
 
-More ways to use `@Route` annotation with `Screen` checkout the Screens sample.
+More ways to use `@Route` annotation with `Screen` checkout the [Screens sample](https://github.com/programadorthi/kotlin-routing/blob/main/samples/ksp-sample/src/commonMain/kotlin/dev/programadorthi/routing/sample/Screens.kt).
